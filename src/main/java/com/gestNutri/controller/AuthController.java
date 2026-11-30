@@ -29,9 +29,10 @@ public class AuthController {
 
     @PostMapping("/login")
     public AuthResponse login(@Valid @RequestBody AuthResquest request) {
-        String identifiant = "admin1".equalsIgnoreCase(request.email())
+        String email = request.email().trim();
+        String identifiant = "admin1".equalsIgnoreCase(email)
             ? "admin1@gestnutri.local"
-            : request.email();
+            : email;
         authenticationManager.authenticate(
             new UsernamePasswordAuthenticationToken(identifiant, request.motDePasse()));
         UserDetails userDetails = userDetailsService.loadUserByUsername(identifiant);

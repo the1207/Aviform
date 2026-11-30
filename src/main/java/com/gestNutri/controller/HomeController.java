@@ -106,7 +106,7 @@ public class HomeController {
             """;
     }
 
-    @GetMapping(value = { "/", "/api" }, produces = MediaType.APPLICATION_JSON_VALUE)
+    @GetMapping(value = "/api", produces = MediaType.APPLICATION_JSON_VALUE)
     public ResponseEntity<Map<String, Object>> homeJson() {
         return ResponseEntity.ok(Map.of(
             "name", "Aviform API",

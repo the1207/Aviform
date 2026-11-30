@@ -68,23 +68,8 @@ public class SecurityConfig {
                 .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
                 .exceptionHandling(exceptions -> exceptions.authenticationEntryPoint(
                     new HttpStatusEntryPoint(HttpStatus.UNAUTHORIZED)))
-                .authorizeHttpRequests(auth -> auth
-                        .requestMatchers("/", "/api", "/api/auth/**", "/actuator/health", "/error").permitAll()
-                    .requestMatchers(org.springframework.http.HttpMethod.GET, "/api/matieres-premieres/**")
-                    .hasAnyRole("NUTRITIONNISTE", "GESTIONNAIRE_ACHATS", "ADMINISTRATEUR")
-                        .requestMatchers("/api/matieres-premieres/**")
-                        .hasAnyRole("GESTIONNAIRE_ACHATS", "ADMINISTRATEUR")
-                        .requestMatchers("/api/utilisateurs/**")
-                        .hasRole("ADMINISTRATEUR")
-                        .requestMatchers("/api/profils-nutritionnels/**", "/api/besoins-nutritionnels/**")
-                        .hasAnyRole("NUTRITIONNISTE", "ADMINISTRATEUR")
-                        .requestMatchers("/api/moteur-optimisation/**")
-                        .hasAnyRole("NUTRITIONNISTE", "ADMINISTRATEUR")
-                        .requestMatchers("/api/formules/*/export/**")
-                        .hasAnyRole("NUTRITIONNISTE", "OPERATEUR_ATELIER", "ADMINISTRATEUR")
-                        .requestMatchers("/api/formules/**", "/api/lignes-formule/**", "/api/resultats-analyse/**")
-                        .hasAnyRole("NUTRITIONNISTE", "OPERATEUR_ATELIER", "ADMINISTRATEUR")
-                        .anyRequest().authenticated())
+                // Authentification désactivée : l'application est accessible directement.
+                .authorizeHttpRequests(auth -> auth.anyRequest().permitAll())
                 .authenticationProvider(authenticationProvider())
                 .addFilterBefore(jwtAuthFilter, UsernamePasswordAuthenticationFilter.class);
         return http.build();

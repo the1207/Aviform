@@ -19,7 +19,12 @@ public class AdminDataInitializer {
             UtilisateurRepository utilisateurRepository,
             PasswordEncoder passwordEncoder) {
         return args -> {
-            Utilisateur admin = utilisateurRepository.findByEmail(ADMIN_EMAIL).orElseGet(Utilisateur::new);
+            // Ne pas écraser un mot de passe ou un rôle déjà modifié par l'administrateur.
+            if (utilisateurRepository.findByEmailIgnoreCase(ADMIN_EMAIL).isPresent()) {
+                return;
+            }
+
+            Utilisateur admin = new Utilisateur();
             admin.setEmail(ADMIN_EMAIL);
             admin.setMotDePasse(passwordEncoder.encode(ADMIN_PASSWORD));
             admin.setRole(Role.ADMINISTRATEUR);

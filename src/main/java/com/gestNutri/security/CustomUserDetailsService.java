@@ -20,7 +20,8 @@ public class CustomUserDetailsService implements UserDetailsService {
 
     @Override
     public UserDetails loadUserByUsername(String email) throws UsernameNotFoundException {
-        Utilisateur utilisateur = utilisateurRepository.findByEmail(email)
+        String emailNormalise = email == null ? "" : email.trim();
+        Utilisateur utilisateur = utilisateurRepository.findByEmailIgnoreCase(emailNormalise)
                 .orElseThrow(() -> new UsernameNotFoundException("Utilisateur non trouve"));
         return new User(utilisateur.getEmail(), utilisateur.getMotDePasse(),
                 List.of(new SimpleGrantedAuthority("ROLE_" + utilisateur.getRole().name())));

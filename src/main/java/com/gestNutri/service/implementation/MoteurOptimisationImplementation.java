@@ -27,6 +27,8 @@ import org.apache.commons.math3.optim.linear.NonNegativeConstraint;
 import org.apache.commons.math3.optim.linear.Relationship;
 import org.apache.commons.math3.optim.linear.SimplexSolver;
 import org.apache.commons.math3.optim.nonlinear.scalar.GoalType;
+import org.springframework.security.core.Authentication;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.stereotype.Service;
 
 @Service
@@ -123,7 +125,7 @@ public class MoteurOptimisationImplementation implements MoteurOptimisationServi
 		double quantiteTotale = request.quantiteTotale();
 		Formule formule = new Formule();
 		formule.setDateCreation(LocalDate.now());
-		formule.setAuteur("systeme");
+		formule.setAuteur(auteurCourant());
 		formule.setQuantiteTotale(quantiteTotale);
 		formule.setCoutTotal(solution.getValue());
 		formule.setCoutParKg(solution.getValue() / quantiteTotale);
@@ -164,6 +166,13 @@ public class MoteurOptimisationImplementation implements MoteurOptimisationServi
 			formule.getResultats().add(resultat);
 		}
 		return formule;
+	}
+
+	private String auteurCourant() {
+		Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+		return authentication != null && authentication.isAuthenticated()
+				? authentication.getName()
+				: "systeme";
 	}
 
 	private NutrientType typePour(String nom) {

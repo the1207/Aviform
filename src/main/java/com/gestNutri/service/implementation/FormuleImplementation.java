@@ -35,6 +35,7 @@ public class FormuleImplementation implements FormuleService {
 	}
 
 	@Override
+	@Transactional
 	public void delete(Long id) {
 		if (!formuleRepository.existsById(id)) {
 			throw new ResourceNotFoundException("Formule non trouvee.");
